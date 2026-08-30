@@ -47,7 +47,7 @@ body.acg-active {
 }
 
 body.acg-active #sheld {
-    display: none !important;
+    visibility: hidden !important;
 }
 
 .acg-results {

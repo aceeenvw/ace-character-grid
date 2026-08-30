@@ -648,16 +648,17 @@ function handleSettingsUpdated() {
     if (settingsChanged || languageChanged) scheduleGalleryRender();
 }
 
-function listen(eventName, handler) {
+function listen(eventName, handler, first = false) {
     if (!eventName) return;
     const source = state.context.eventSource;
-    source.on(eventName, handler);
+    if (first) source.makeFirst(eventName, handler);
+    else source.on(eventName, handler);
     state.listeners.push([source, eventName, handler]);
 }
 
 function registerEvents() {
     const events = state.context.eventTypes;
-    listen(events.CHAT_CHANGED, handleChatChanged);
+    listen(events.CHAT_CHANGED, handleChatChanged, true);
     listen(events.SETTINGS_UPDATED, handleSettingsUpdated);
 
     for (const eventName of [
