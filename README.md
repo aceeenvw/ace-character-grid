@@ -39,6 +39,8 @@ choose whether to delete the character's chat files.
 
 Open **Extensions → ⊹ ACE CHARACTER GRID ⊹** to choose:
 
+- **Card theme** — Dark, Light, or Custom portrait nameplates. Custom provides
+  native pickers for the gradient and text colors. The default is Dark.
 - **Columns** — Auto or 3–10 columns. The default is 6.
 - **Cards per page** — 24, 48, or 96. The default is 48.
 

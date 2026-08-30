@@ -7,11 +7,41 @@
         <div class="inline-drawer-content" style="display: none;">
             <div class="acg-settings-card">
                 <p class="acg-settings-intro" data-i18n="acg.settings.intro">
-                    Choose the grid density and number of cards shown on each page.
+                    Choose the card theme, grid density, and number of cards shown on each page.
                 </p>
 
                 <section class="acg-settings-section">
                     <h4 class="acg-settings-heading" data-i18n="acg.settings.display">Display</h4>
+
+                    <label class="acg-settings-row" for="acg_card_theme">
+                        <span class="acg-settings-text">
+                            <span class="acg-settings-label" data-i18n="acg.settings.cardTheme">Card theme</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.cardThemeDesc">Choose the gradient and text color shown over portraits.</span>
+                        </span>
+                        <select id="acg_card_theme" class="text_pole textarea_compact acg-settings-control">
+                            <option value="dark" data-i18n="acg.settings.dark">Dark</option>
+                            <option value="light" data-i18n="acg.settings.light">Light</option>
+                            <option value="custom" data-i18n="acg.settings.custom">Custom</option>
+                        </select>
+                    </label>
+
+                    <div id="acg_custom_colors" class="acg-settings-custom" hidden>
+                        <label class="acg-settings-row" for="acg_custom_gradient">
+                            <span class="acg-settings-text">
+                                <span class="acg-settings-label" data-i18n="acg.settings.gradientColor">Gradient color</span>
+                                <span class="acg-settings-desc" data-i18n="acg.settings.gradientColorDesc">Choose the color that fades upward over portraits.</span>
+                            </span>
+                            <input id="acg_custom_gradient" class="acg-settings-color" type="color" value="#08090b">
+                        </label>
+
+                        <label class="acg-settings-row" for="acg_custom_text">
+                            <span class="acg-settings-text">
+                                <span class="acg-settings-label" data-i18n="acg.settings.textColor">Text color</span>
+                                <span class="acg-settings-desc" data-i18n="acg.settings.textColorDesc">Choose the character name color.</span>
+                            </span>
+                            <input id="acg_custom_text" class="acg-settings-color" type="color" value="#f5f5f6">
+                        </label>
+                    </div>
 
                     <label class="acg-settings-row" for="acg_grid_columns">
                         <span class="acg-settings-text">

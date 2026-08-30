@@ -18,10 +18,15 @@ const TAG = 'ACG';
 const DEFAULT_SETTINGS = Object.freeze({
     pageSize: 48,
     gridColumns: '6',
+    cardTheme: 'dark',
+    customGradient: '#08090b',
+    customText: '#f5f5f6',
 });
 
 const PAGE_SIZE_VALUES = new Set([24, 48, 96]);
 const GRID_COLUMN_VALUES = new Set(['auto', '3', '4', '5', '6', '7', '8', '9', '10']);
+const CARD_THEME_VALUES = new Set(['dark', 'light', 'custom']);
+const HEX_COLOR_PATTERN = /^#[\da-f]{6}$/i;
 
 const STRINGS = {
     en: {
@@ -124,10 +129,27 @@ function loadSettings() {
     } else {
         state.settings.gridColumns = String(state.settings.gridColumns);
     }
+    if (!CARD_THEME_VALUES.has(String(state.settings.cardTheme))) {
+        state.settings.cardTheme = DEFAULT_SETTINGS.cardTheme;
+    } else {
+        state.settings.cardTheme = String(state.settings.cardTheme);
+    }
+    for (const key of ['customGradient', 'customText']) {
+        const value = String(state.settings[key] ?? '');
+        state.settings[key] = HEX_COLOR_PATTERN.test(value)
+            ? value.toLowerCase()
+            : DEFAULT_SETTINGS[key];
+    }
 }
 
 function getSettingsKey() {
-    return `${state.settings.pageSize}:${state.settings.gridColumns}`;
+    return [
+        state.settings.pageSize,
+        state.settings.gridColumns,
+        state.settings.cardTheme,
+        state.settings.customGradient,
+        state.settings.customText,
+    ].join(':');
 }
 
 function stableId(value) {
@@ -340,6 +362,9 @@ function ensureRoot() {
 function applyDisplayPreferences() {
     if (state.root && state.settings) {
         state.root.dataset.columns = state.settings.gridColumns;
+        state.root.dataset.cardTheme = state.settings.cardTheme;
+        state.root.style.setProperty('--acg-custom-gradient', state.settings.customGradient);
+        state.root.style.setProperty('--acg-custom-text', state.settings.customText);
     }
 }
 
@@ -545,23 +570,50 @@ function syncSettingsControls() {
     if (!state.settingsRoot || !state.settings) return;
     const pageSize = state.settingsRoot.querySelector('#acg_page_size');
     const columns = state.settingsRoot.querySelector('#acg_grid_columns');
+    const cardTheme = state.settingsRoot.querySelector('#acg_card_theme');
+    const customGradient = state.settingsRoot.querySelector('#acg_custom_gradient');
+    const customText = state.settingsRoot.querySelector('#acg_custom_text');
+    const customColors = state.settingsRoot.querySelector('#acg_custom_colors');
     if (pageSize instanceof HTMLSelectElement) pageSize.value = String(state.settings.pageSize);
     if (columns instanceof HTMLSelectElement) columns.value = state.settings.gridColumns;
+    if (cardTheme instanceof HTMLSelectElement) cardTheme.value = state.settings.cardTheme;
+    if (customGradient instanceof HTMLInputElement) customGradient.value = state.settings.customGradient;
+    if (customText instanceof HTMLInputElement) customText.value = state.settings.customText;
+    if (customColors instanceof HTMLElement) customColors.hidden = state.settings.cardTheme !== 'custom';
 }
 
 function handleSettingsChange(event) {
-    const select = event.target;
-    if (!(select instanceof HTMLSelectElement)) return;
+    const control = event.target;
+    if (!(control instanceof HTMLSelectElement || control instanceof HTMLInputElement)) return;
+    if (event.type === 'input' && control.type !== 'color') return;
 
     let changed = false;
-    if (select.id === 'acg_page_size' && PAGE_SIZE_VALUES.has(Number(select.value))) {
-        state.settings.pageSize = Number(select.value);
+    if (control.id === 'acg_page_size' && PAGE_SIZE_VALUES.has(Number(control.value))) {
+        state.settings.pageSize = Number(control.value);
         state.page = 1;
         changed = true;
         if (isLibraryVisible()) renderGallery();
     }
-    if (select.id === 'acg_grid_columns' && GRID_COLUMN_VALUES.has(select.value)) {
-        state.settings.gridColumns = select.value;
+    if (control.id === 'acg_grid_columns' && GRID_COLUMN_VALUES.has(control.value)) {
+        state.settings.gridColumns = control.value;
+        changed = true;
+        applyDisplayPreferences();
+    }
+    if (control.id === 'acg_card_theme' && CARD_THEME_VALUES.has(control.value)) {
+        state.settings.cardTheme = control.value;
+        changed = true;
+        applyDisplayPreferences();
+        syncSettingsControls();
+    }
+    const colorSetting = {
+        acg_custom_gradient: 'customGradient',
+        acg_custom_text: 'customText',
+    }[control.id];
+    const colorValue = control.value.toLowerCase();
+    if (colorSetting
+        && HEX_COLOR_PATTERN.test(colorValue)
+        && state.settings[colorSetting] !== colorValue) {
+        state.settings[colorSetting] = colorValue;
         changed = true;
         applyDisplayPreferences();
     }
@@ -595,6 +647,7 @@ async function mountSettings(lifecycle) {
     if (!(settingsRoot instanceof HTMLElement)) return;
 
     settingsRoot.addEventListener('change', handleSettingsChange);
+    settingsRoot.addEventListener('input', handleSettingsChange);
     const anchor = host.querySelector(SETTINGS_ANCHOR);
     if (anchor instanceof HTMLElement) anchor.before(settingsRoot);
     else host.append(settingsRoot);
