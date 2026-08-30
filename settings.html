@@ -1,0 +1,49 @@
+<div class="ace-character-grid-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b data-i18n="acg.settings.title">⊹ ACE CHARACTER GRID ⊹</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down up"></div>
+        </div>
+        <div class="inline-drawer-content" style="display: none;">
+            <div class="acg-settings-card">
+                <p class="acg-settings-intro" data-i18n="acg.settings.intro">
+                    Choose the grid density and number of cards shown on each page.
+                </p>
+
+                <section class="acg-settings-section">
+                    <h4 class="acg-settings-heading" data-i18n="acg.settings.display">Display</h4>
+
+                    <label class="acg-settings-row" for="acg_grid_columns">
+                        <span class="acg-settings-text">
+                            <span class="acg-settings-label" data-i18n="acg.settings.columns">Columns</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.columnsDesc">Use the exact selected count on larger screens. Phones use two columns.</span>
+                        </span>
+                        <select id="acg_grid_columns" class="text_pole textarea_compact acg-settings-control">
+                            <option value="auto" data-i18n="acg.settings.auto">Auto</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </label>
+
+                    <label class="acg-settings-row" for="acg_page_size">
+                        <span class="acg-settings-text">
+                            <span class="acg-settings-label" data-i18n="acg.settings.pageSize">Cards per page</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.pageSizeDesc">Choose how many characters load in each page of the library.</span>
+                        </span>
+                        <select id="acg_page_size" class="text_pole textarea_compact acg-settings-control">
+                            <option value="24">24</option>
+                            <option value="48">48</option>
+                            <option value="96">96</option>
+                        </select>
+                    </label>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

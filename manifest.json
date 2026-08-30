@@ -1,0 +1,22 @@
+{
+    "display_name": "⊹ ACE CHARACTER GRID ⊹",
+    "loading_order": 25,
+    "requires": [],
+    "optional": [],
+    "dependencies": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "aceenvw",
+    "version": "0.2.0",
+    "license": "GPL-3.0-or-later",
+    "homePage": "https://github.com/aceeenvw/ace-character-grid",
+    "auto_update": true,
+    "i18n": {
+        "en-us": "i18n/en-us.json",
+        "ru-ru": "i18n/ru-ru.json"
+    },
+    "hooks": {
+        "disable": "cleanup",
+        "delete": "cleanup"
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "acg.settings.title": "⊹ СЕТКА ПЕРСОНАЖЕЙ ACE ⊹",
+    "acg.settings.intro": "Выберите плотность сетки и количество карточек на странице.",
+    "acg.settings.display": "Отображение",
+    "acg.settings.columns": "Колонки",
+    "acg.settings.columnsDesc": "На больших экранах используется точное выбранное число. На телефонах всегда две колонки.",
+    "acg.settings.pageSize": "Карточек на странице",
+    "acg.settings.pageSizeDesc": "Выберите количество персонажей на каждой странице библиотеки.",
+    "acg.settings.auto": "Авто"
+}

@@ -1,0 +1,10 @@
+{
+    "acg.settings.title": "⊹ ACE CHARACTER GRID ⊹",
+    "acg.settings.intro": "Choose the grid density and number of cards shown on each page.",
+    "acg.settings.display": "Display",
+    "acg.settings.columns": "Columns",
+    "acg.settings.columnsDesc": "Use the exact selected count on larger screens. Phones use two columns.",
+    "acg.settings.pageSize": "Cards per page",
+    "acg.settings.pageSizeDesc": "Choose how many characters load in each page of the library.",
+    "acg.settings.auto": "Auto"
+}
