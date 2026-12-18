@@ -1,18 +1,8 @@
 # ⊹ ACE CHARACTER GRID ⊹
 
-An image-first character launcher for SillyTavern. When no chat is open, it
-replaces the welcome area with a portrait grid ordered by each character's most
-recent chat.
-
-## Features
-
-- Open a character's current chat by selecting their portrait.
-- See favourite characters at a glance.
-- Delete characters through SillyTavern's native confirmation dialog.
-- Choose automatic sizing or an exact 3–10 column layout.
-- Show 24, 48, or 96 characters per page.
-- Use a responsive two-column layout on phones.
-- English and Russian interface.
+Browse your SillyTavern characters by portrait, with the most recent chats first.
+The grid loads on the home screen and closes when you enter a conversation.
+Available in English and Russian.
 
 ## Installation
 
@@ -24,16 +14,12 @@ https://github.com/aceeenvw/ace-character-grid
 
 ## Usage
 
-Return to SillyTavern's home screen with no chat open. The character grid appears
-automatically.
+Close your chat to see the grid. Select a portrait to resume that character's current chat.
 
-- Select a portrait to open that character's current chat.
-- Hover over or focus a card to reveal its delete button.
-- On a touch screen, press and hold a card to reveal the delete button.
-- Use **Previous** and **Next** to move through larger character libraries.
-
-Deleting a character uses SillyTavern's confirmation dialog, where you can also
-choose whether to delete the character's chat files.
+- Stars mark your favourite characters.
+- Use **Previous**, **Next**, or select the page counter to jump to a page.
+- Hover, focus, or press and hold a portrait to reveal **Delete**. SillyTavern asks for confirmation and lets you choose whether to delete chat files too.
+- With **Clean character delete** enabled in [Pocket Tweaks](https://github.com/aceeenvw/pocket-tweaks) 1.0.3 or later, the same dialog lets you select unshared lorebooks for deletion. All start unchecked.
 
 ## Settings
 
@@ -41,19 +27,19 @@ Open **Extensions → ⊹ ACE CHARACTER GRID ⊹** to choose:
 
 - **Card theme** — Dark, Light, or Custom portrait nameplates. Custom provides
   native pickers for the gradient and text colors. The default is Dark.
-- **Columns** — Auto or 3–10 columns. The default is 6.
+- **Two-line names** — Allow long names to wrap across two lines.
+- **Desktop columns** — Auto or 3–10 columns (default 6). Narrow screens fit fewer columns.
+- **Mobile columns** — Two or three columns on phones. The default is 2.
 - **Cards per page** — 24, 48, or 96. The default is 48.
+- **Delete action** — Turn off the delete button and long-press gesture together.
 
-The grid displays characters only. Group chats and individual chat histories are
-not included.
+## License & Credit
 
-## Credits
-
-Created by **aceenvw**.
+Created by **aceenvw**. Licensed under [GPL-3.0-or-later](./LICENSE).
 
 Inspired by [Another Character Library](https://github.com/ayvencore/Sillytavern-Another-Character-Library)
 by **Ayvencore**.
 
-## License
+Please retain the notices and link back to this project in forks and redistributions.
 
-GPL-3.0-or-later. See [`LICENSE`](./LICENSE).
+Attribution: [Ace Character Grid](https://github.com/aceeenvw/ace-character-grid) by aceenvw.

@@ -7,12 +7,13 @@
     "js": "index.js",
     "css": "style.css",
     "author": "aceenvw",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "GPL-3.0-or-later",
     "homePage": "https://github.com/aceeenvw/ace-character-grid",
     "auto_update": true,
     "i18n": {
         "en-us": "i18n/en-us.json",
+        "ru": "i18n/ru-ru.json",
         "ru-ru": "i18n/ru-ru.json"
     },
     "hooks": {

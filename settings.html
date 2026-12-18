@@ -1,24 +1,23 @@
 <div class="ace-character-grid-settings">
     <div class="inline-drawer">
         <div class="inline-drawer-toggle inline-drawer-header">
-            <b data-i18n="acg.settings.title">⊹ ACE CHARACTER GRID ⊹</b>
-            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down up"></div>
+            <b id="acg_settings_title" translate="no">⊹ ACE CHARACTER GRID ⊹</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down up interactable" tabindex="0" role="button" aria-labelledby="acg_settings_title"></div>
         </div>
         <div class="inline-drawer-content" style="display: none;">
             <div class="acg-settings-card">
                 <p class="acg-settings-intro" data-i18n="acg.settings.intro">
-                    Choose the card theme, grid density, and number of cards shown on each page.
+                    Customize the character grid on your home screen.
                 </p>
 
-                <section class="acg-settings-section">
-                    <h4 class="acg-settings-heading" data-i18n="acg.settings.display">Display</h4>
-
+                <h4 class="acg-settings-heading" data-i18n="acg.settings.display">Portraits</h4>
+                <div class="acg-settings-group">
                     <label class="acg-settings-row" for="acg_card_theme">
                         <span class="acg-settings-text">
                             <span class="acg-settings-label" data-i18n="acg.settings.cardTheme">Card theme</span>
                             <span class="acg-settings-desc" data-i18n="acg.settings.cardThemeDesc">Choose the gradient and text color shown over portraits.</span>
                         </span>
-                        <select id="acg_card_theme" class="text_pole textarea_compact acg-settings-control">
+                        <select id="acg_card_theme" data-setting="cardTheme" class="text_pole textarea_compact acg-settings-control">
                             <option value="dark" data-i18n="acg.settings.dark">Dark</option>
                             <option value="light" data-i18n="acg.settings.light">Light</option>
                             <option value="custom" data-i18n="acg.settings.custom">Custom</option>
@@ -31,7 +30,7 @@
                                 <span class="acg-settings-label" data-i18n="acg.settings.gradientColor">Gradient color</span>
                                 <span class="acg-settings-desc" data-i18n="acg.settings.gradientColorDesc">Choose the color that fades upward over portraits.</span>
                             </span>
-                            <input id="acg_custom_gradient" class="acg-settings-color" type="color" value="#08090b">
+                            <input id="acg_custom_gradient" data-setting="customGradient" class="acg-settings-color" type="color" value="#08090b">
                         </label>
 
                         <label class="acg-settings-row" for="acg_custom_text">
@@ -39,16 +38,27 @@
                                 <span class="acg-settings-label" data-i18n="acg.settings.textColor">Text color</span>
                                 <span class="acg-settings-desc" data-i18n="acg.settings.textColorDesc">Choose the character name color.</span>
                             </span>
-                            <input id="acg_custom_text" class="acg-settings-color" type="color" value="#f5f5f6">
+                            <input id="acg_custom_text" data-setting="customText" class="acg-settings-color" type="color" value="#f5f5f6">
                         </label>
                     </div>
 
+                    <label class="acg-settings-row acg-settings-toggle" for="acg_two_lines">
+                        <span class="acg-settings-text">
+                            <span class="acg-settings-label" data-i18n="acg.settings.twoLines">Two-line names</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.twoLinesDesc">Allow long character names to wrap.</span>
+                        </span>
+                        <input id="acg_two_lines" data-setting="twoLines" type="checkbox">
+                    </label>
+                </div>
+
+                <h4 class="acg-settings-heading" data-i18n="acg.settings.layout">Layout</h4>
+                <div class="acg-settings-group">
                     <label class="acg-settings-row" for="acg_grid_columns">
                         <span class="acg-settings-text">
-                            <span class="acg-settings-label" data-i18n="acg.settings.columns">Columns</span>
-                            <span class="acg-settings-desc" data-i18n="acg.settings.columnsDesc">Use the exact selected count on larger screens. Phones use two columns.</span>
+                            <span class="acg-settings-label" data-i18n="acg.settings.columns">Desktop columns</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.columnsDesc">Choose the card density used on larger screens.</span>
                         </span>
-                        <select id="acg_grid_columns" class="text_pole textarea_compact acg-settings-control">
+                        <select id="acg_grid_columns" data-setting="gridColumns" class="text_pole textarea_compact acg-settings-control">
                             <option value="auto" data-i18n="acg.settings.auto">Auto</option>
                             <option value="3">3</option>
                             <option value="4">4</option>
@@ -61,18 +71,40 @@
                         </select>
                     </label>
 
+                    <label class="acg-settings-row" for="acg_mobile_columns">
+                        <span class="acg-settings-text">
+                            <span class="acg-settings-label" data-i18n="acg.settings.mobileColumns">Mobile columns</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.mobileColumnsDesc">Choose two or three cards across on phones.</span>
+                        </span>
+                        <select id="acg_mobile_columns" data-setting="mobileColumns" class="text_pole textarea_compact acg-settings-control">
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </label>
+
                     <label class="acg-settings-row" for="acg_page_size">
                         <span class="acg-settings-text">
                             <span class="acg-settings-label" data-i18n="acg.settings.pageSize">Cards per page</span>
-                            <span class="acg-settings-desc" data-i18n="acg.settings.pageSizeDesc">Choose how many characters load in each page of the library.</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.pageSizeDesc">Smaller pages load fewer portraits at once.</span>
                         </span>
-                        <select id="acg_page_size" class="text_pole textarea_compact acg-settings-control">
+                        <select id="acg_page_size" data-setting="pageSize" class="text_pole textarea_compact acg-settings-control">
                             <option value="24">24</option>
                             <option value="48">48</option>
                             <option value="96">96</option>
                         </select>
                     </label>
-                </section>
+                </div>
+
+                <h4 class="acg-settings-heading" data-i18n="acg.settings.controls">Controls</h4>
+                <div class="acg-settings-group">
+                    <label class="acg-settings-row acg-settings-toggle" for="acg_show_delete">
+                        <span class="acg-settings-text">
+                            <span class="acg-settings-label" data-i18n="acg.settings.deleteAction">Delete action</span>
+                            <span class="acg-settings-desc" data-i18n="acg.settings.deleteActionDesc">Hover or press and hold a portrait to reveal Delete.</span>
+                        </span>
+                        <input id="acg_show_delete" data-setting="showDelete" type="checkbox">
+                    </label>
+                </div>
             </div>
         </div>
     </div>
